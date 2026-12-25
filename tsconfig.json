@@ -2,6 +2,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "rootDir": "./",
+    "esModuleInterop": true,
     "strict": false,
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
