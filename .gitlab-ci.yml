@@ -27,7 +27,7 @@ build:
     untracked: true
   only:
   - merge_requests
-  - master
+  - main
 
 # Job name for gitlab to recognise this results in assets for Gitlab Pages
 # https://docs.gitlab.com/ee/user/project/pages/introduction.html#gitlab-pages-requirements
@@ -42,4 +42,4 @@ deploy:
     paths:
     - public # The built files for Gitlab Pages to serve
   only:
-    - master # Only run on master branch
+    - main # Only run on main branch
