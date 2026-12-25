@@ -1,7 +1,7 @@
 import { EMPTY, Observable, Subscription } from 'rxjs';
 import { filter, map, startWith, switchMap } from 'rxjs/operators';
 import { Store, select } from '@ngrx/store';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, ParamMap, Router } from '@angular/router';
 import { Character, selectAllCharacters, selectCharacterById } from '../../state';
 
@@ -9,6 +9,7 @@ import { Character, selectAllCharacters, selectCharacterById } from '../../state
   standalone: false,
   selector: 'app-master',
   templateUrl: './master.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./master.component.scss']
 })
 export class MasterComponent implements OnInit, OnDestroy {

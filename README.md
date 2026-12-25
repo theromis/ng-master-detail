@@ -184,4 +184,4 @@ Just for fun, the demo app supports dark mode on mac and ios. This is was done u
 *projects/app-example/src/app/styles/_colors.scss* *(a simplified version)*
 
 ## About
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.4 and now runs on Angular 21.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.4 and now runs on Angular 22.

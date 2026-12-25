@@ -1,9 +1,10 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   standalone: false,
   selector: 'app-list-item',
   templateUrl: './list-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./list-item.component.scss']
 })
 export class ListItemComponent implements OnInit {

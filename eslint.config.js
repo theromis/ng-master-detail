@@ -16,6 +16,8 @@ module.exports = tseslint.config(
       // The project keeps its NgModules, constructor injection and empty lifecycle hooks.
       '@angular-eslint/prefer-standalone': 'off',
       '@angular-eslint/prefer-inject': 'off',
+      // Templates read the mutable BreakpointService.isDesktop, which OnPush would not notice.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/no-empty-lifecycle-method': 'off',
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
