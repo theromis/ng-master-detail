@@ -5,6 +5,7 @@ import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { Character, selectAllCharacters, selectCharacterById } from '../../state';
 
 @Component({
+  standalone: false,
   selector: 'app-master',
   templateUrl: './master.component.html',
   styleUrls: ['./master.component.scss']

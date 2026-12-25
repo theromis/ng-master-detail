@@ -10,11 +10,19 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
-            "tsConfig": "projects/lib-master-detail/tsconfig.lib.json",
             "project": "projects/lib-master-detail/ng-package.json"
-          }
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/lib-master-detail/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/lib-master-detail/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
         },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
@@ -26,14 +34,11 @@
           }
         },
         "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
+          "builder": "@angular-eslint/builder:lint",
           "options": {
-            "tsConfig": [
-              "projects/lib-master-detail/tsconfig.lib.json",
-              "projects/lib-master-detail/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
+            "lintFilePatterns": [
+              "projects/lib-master-detail/**/*.ts",
+              "projects/lib-master-detail/**/*.html"
             ]
           }
         }
@@ -58,7 +63,7 @@
             "main": "projects/app-example/src/main.ts",
             "polyfills": "projects/app-example/src/polyfills.ts",
             "tsConfig": "projects/app-example/tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "projects/app-example/src/favicon.ico",
               "projects/app-example/src/assets"
@@ -84,9 +89,7 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -102,24 +105,34 @@
                   "maximumError": "10kb"
                 }
               ]
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true,
+              "namedChunks": true,
+              "extractLicenses": false,
+              "vendorChunk": true,
+              "buildOptimizer": false
             }
-          }
+          },
+          "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
-          "options": {
-            "browserTarget": "app-example:build"
-          },
           "configurations": {
             "production": {
-              "browserTarget": "app-example:build:production"
+              "buildTarget": "app-example:build:production"
+            },
+            "development": {
+              "buildTarget": "app-example:build:development"
             }
-          }
+          },
+          "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "app-example:build"
+            "buildTarget": "app-example:build"
           }
         },
         "test": {
@@ -146,15 +159,11 @@
           }
         },
         "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
+          "builder": "@angular-eslint/builder:lint",
           "options": {
-            "tsConfig": [
-              "projects/app-example/tsconfig.app.json",
-              "projects/app-example/tsconfig.spec.json",
-              "projects/app-example/e2e/tsconfig.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
+            "lintFilePatterns": [
+              "projects/app-example/**/*.ts",
+              "projects/app-example/**/*.html"
             ]
           }
         },
@@ -173,8 +182,10 @@
       }
     }
   },
-  "defaultProject": "lib-master-detail",
   "cli": {
-    "defaultCollection": "@ngrx/schematics"
+    "schematicCollections": [
+      "@ngrx/schematics",
+      "@schematics/angular"
+    ]
   }
 }

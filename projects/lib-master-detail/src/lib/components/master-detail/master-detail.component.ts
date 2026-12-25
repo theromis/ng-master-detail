@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BreakpointService } from '../../services';
 
 @Component({
+  standalone: false,
   selector: 'lib-master-detail',
   templateUrl: './master-detail.component.html',
   styleUrls: ['./master-detail.component.scss']

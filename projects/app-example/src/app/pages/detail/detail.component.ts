@@ -5,6 +5,7 @@ import { Observable, Subscription } from 'rxjs';
 import { Character, selectCharacterById } from '../../state';
 
 @Component({
+  standalone: false,
   selector: 'app-detail',
   templateUrl: './detail.component.html',
   styleUrls: ['./detail.component.scss']

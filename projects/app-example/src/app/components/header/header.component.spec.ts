@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { HeaderComponent } from './header.component';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -9,7 +9,7 @@ describe('<app-header/> Component', () => {
   let fixture: ComponentFixture<HeaderComponent>;
   let breakpointServiceStub: BreakpointService;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     breakpointServiceStub = {
       isDesktop: false,
       breakpointObserver: null

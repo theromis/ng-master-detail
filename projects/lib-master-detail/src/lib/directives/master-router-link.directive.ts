@@ -1,13 +1,12 @@
-import {
-  Attribute, Directive, ElementRef, Input,
-  HostListener, Renderer2 } from '@angular/core';
-import {
-  ActivatedRoute, Router,
-  RouterLink, UrlTree } from '@angular/router';
+import { Directive, HostListener, Input } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BreakpointService } from '../services';
 
-@Directive({selector: ':not(a):not(area)[libMasterRouterLink]'})
-export class MasterRouterLinkDirective extends RouterLink {
+@Directive({
+  standalone: false,
+  selector: ':not(a):not(area)[libMasterRouterLink]'
+})
+export class MasterRouterLinkDirective {
 
   /* -------------------------------------------- */
   /* NOTE: This directive is pretty simple, the   */
@@ -30,11 +29,7 @@ export class MasterRouterLinkDirective extends RouterLink {
   constructor(
       private breakpointService: BreakpointService,
       private myRouter: Router,
-      private myRoute: ActivatedRoute,
-      @Attribute('tabindex') tabIndex: string,
-      renderer: Renderer2, el: ElementRef) {
-    super(myRouter, myRoute, tabIndex, renderer, el);
-  }
+      private myRoute: ActivatedRoute) { }
 
   @HostListener('click')
   onClick(): boolean {

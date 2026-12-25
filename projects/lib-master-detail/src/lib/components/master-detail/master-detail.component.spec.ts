@@ -1,19 +1,18 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { DebugElement } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { BreakpointService } from '../../services';
 import { MasterDetailComponent } from './master-detail.component';
-import { Component } from '@angular/compiler/src/core';
 
 
 
 describe('LibMasterDetailComponent', () => {
   let component: MasterDetailComponent;
   let fixture: ComponentFixture<MasterDetailComponent>;
-  const bpSpy = jasmine.createSpyObj('BreakpointService', ['isDesktop']);
   const bpStub = { isDesktop: false };
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
+    bpStub.isDesktop = false;
     TestBed.configureTestingModule({
       declarations: [ MasterDetailComponent ],
       providers: [

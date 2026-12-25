@@ -95,7 +95,7 @@ The key thing to understand here is that routing is preserved for both views. In
 
 ### 3. Use the `libMasterRouterLink` directive (instead of angulars `routerLink`) for `master` page route navigation
 
-This is a simple angular directive that extends angulars `RouterLink` directive. It's only purpose is to swap the `routers` `relativeTo` param depending on the current screen size. See:
+This is a simple angular directive that navigates like angulars `RouterLink` directive. It's only purpose is to swap the `routers` `relativeTo` param depending on the current screen size. See:
 
 ```
 @HostListener('click')
@@ -184,4 +184,4 @@ Just for fun, the demo app supports dark mode on mac and ios. This is was done u
 *projects/app-example/src/app/styles/_colors.scss* *(a simplified version)*
 
 ## About
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.4.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.4 and now runs on Angular 21.

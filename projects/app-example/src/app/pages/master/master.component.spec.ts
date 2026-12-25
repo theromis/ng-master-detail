@@ -1,6 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterModule, ActivatedRoute, ParamMap, convertToParamMap, ActivationEnd } from '@angular/router';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterModule, ActivatedRoute, ParamMap, convertToParamMap } from '@angular/router';
 import { StoreModule } from '@ngrx/store';
 import { Subject, Subscription } from 'rxjs';
 import { HeaderComponent } from '../../components';
@@ -14,7 +14,7 @@ describe('<app-master /> Page', () => {
   let routeSubject$: Subject<ParamMap>;
   let routeChangeSub$: Subscription;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     routeSubject$ = new Subject<ParamMap>();
     TestBed.configureTestingModule({
       declarations: [
@@ -101,7 +101,7 @@ describe('<app-master /> Page', () => {
       const args = { id: 5 };
       component.getRouteParams(convertToParamMap(args));
       spyOn(component.store, 'pipe').and.callThrough();
-      expect(component.store.pipe).not
+      expect(component.store.pipe as jasmine.Spy).not
         .toHaveBeenCalledWith(jasmine.any(Object), args);
     });
 

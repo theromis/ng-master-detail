@@ -3,7 +3,7 @@ import { EntityState, EntityAdapter, createEntityAdapter } from '@ngrx/entity';
 import { Character } from './character.model';
 import * as actions from './character.actions';
 
-export interface CharacterState extends EntityState<Character> { }
+export type CharacterState = EntityState<Character>;
 export const adapter: EntityAdapter<Character> = createEntityAdapter<Character>();
 
 /* ------------------------------------------------- */

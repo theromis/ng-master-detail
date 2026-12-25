@@ -1,12 +1,10 @@
 import { MasterRouterLinkDirective } from './master-router-link.directive';
-import { ActivatedRoute } from '@angular/router';
 
 describe('MasterRouterLinkDirective', () => {
 
   let bpSpy;
   let routerSpy;
   let routeSpy;
-  let rendererSpy;
   let directive;
 
 
@@ -14,8 +12,7 @@ describe('MasterRouterLinkDirective', () => {
     bpSpy = jasmine.createSpyObj('BreakpointService', ['isDesktop']);
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     routeSpy = jasmine.createSpyObj('ActivateRoute', ['parent']);
-    rendererSpy = jasmine.createSpyObj('Renderer2', ['dsds']);
-    directive = new MasterRouterLinkDirective(bpSpy, routerSpy, routeSpy, '0', rendererSpy, null);
+    directive = new MasterRouterLinkDirective(bpSpy, routerSpy, routeSpy);
   });
 
   it('should create an instance', () => {

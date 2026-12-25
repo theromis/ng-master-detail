@@ -26,7 +26,7 @@ describe('BreakpointService', () => {
   }));
 
   it('should be created', () => {
-    const service: BreakpointService = TestBed.get(BreakpointService);
+    const service: BreakpointService = TestBed.inject(BreakpointService);
     expect(service).toBeTruthy();
   });
 
@@ -37,13 +37,13 @@ describe('BreakpointService', () => {
 
     it('is should correcltly identity mobile screen sizes', () => {
         resize(767);
-        const service: BreakpointService = TestBed.get(BreakpointService);
+        const service: BreakpointService = TestBed.inject(BreakpointService);
         expect(service.isDesktop).toBeFalsy();
     });
 
     it('it should correctly identify desktop screen sizes', async () => {
         resize(769);
-        const service: BreakpointService = TestBed.get(BreakpointService);
+        const service: BreakpointService = TestBed.inject(BreakpointService);
         expect(service.isDesktop).toBeTruthy();
     });
 
