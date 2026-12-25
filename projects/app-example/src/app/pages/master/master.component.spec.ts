@@ -1,11 +1,13 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule, ActivatedRoute, ParamMap, convertToParamMap } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { StoreModule } from '@ngrx/store';
 import { Subject, Subscription } from 'rxjs';
-import { HeaderComponent } from '../../components';
+import { HeaderComponent, ListItemComponent } from '../../components';
+import { DetailComponent } from '../detail/detail.component';
 import { MasterComponent } from './master.component';
-import { LibMasterDetailModule } from '@lib/master-detail';
+import { BreakpointService, LibMasterDetailModule } from '@lib/master-detail';
 import { charactersReducer } from '../../state';
 
 describe('<app-master /> Page', () => {
@@ -110,6 +112,65 @@ describe('<app-master /> Page', () => {
         .toEqual(2);
     });
 
+  });
+
+});
+
+describe('<app-master /> Page selection', () => {
+  let harness: RouterTestingHarness;
+
+  const getSelected = () => Array.from(
+    harness.routeNativeElement.querySelectorAll('.--is-selected h1'),
+    element => element.textContent.trim());
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      declarations: [
+        HeaderComponent,
+        ListItemComponent,
+        MasterComponent,
+        DetailComponent
+      ],
+      imports: [
+        LibMasterDetailModule,
+        RouterModule.forRoot([
+          {
+            path: 'master',
+            component: MasterComponent,
+            children: [
+              { path: 'detail', component: DetailComponent },
+              { path: 'detail/:id', component: DetailComponent }
+            ]
+          }
+        ]),
+        StoreModule.forRoot({ characters: charactersReducer })
+      ],
+      providers: [
+        { provide: BreakpointService, useValue: { isDesktop: true } }
+      ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA]
+    });
+    harness = await RouterTestingHarness.create();
+  });
+
+  it('highlights the item opened from the page without a selection', async () => {
+    await harness.navigateByUrl('/master/detail');
+    expect(getSelected()).toEqual([]);
+    await harness.navigateByUrl('/master/detail/3');
+    expect(getSelected()).toEqual(['Jack Ross']);
+  });
+
+  it('moves the highlight when another item is opened', async () => {
+    await harness.navigateByUrl('/master/detail/3');
+    expect(getSelected()).toEqual(['Jack Ross']);
+    await harness.navigateByUrl('/master/detail/5');
+    expect(getSelected()).toEqual(['Sam Weinberg']);
+  });
+
+  it('clears the highlight when the detail page has no item', async () => {
+    await harness.navigateByUrl('/master/detail/3');
+    await harness.navigateByUrl('/master/detail');
+    expect(getSelected()).toEqual([]);
   });
 
 });

@@ -1,7 +1,8 @@
-import { Observable, Subscription } from 'rxjs';
+import { EMPTY, Observable, Subscription } from 'rxjs';
+import { filter, map, startWith, switchMap } from 'rxjs/operators';
 import { Store, select } from '@ngrx/store';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, ParamMap, Router } from '@angular/router';
 import { Character, selectAllCharacters, selectCharacterById } from '../../state';
 
 @Component({
@@ -26,27 +27,34 @@ export class MasterComponent implements OnInit, OnDestroy {
   ngOnInit() {
     /* ------------------------------------------------- */
     /* Listen for changes in the route, then highlight   */
-    /* the selected item in the list...                  */
+    /* the selected item in the list. The child route is */
+    /* replaced when moving between 'detail' and         */
+    /* 'detail/:id', so look it up on every navigation   */
     /* ------------------------------------------------- */
-    if (this.route.firstChild) {
-      this.routeChangeSub$ = this.route.firstChild.paramMap
-        .subscribe((map: ParamMap) =>
-          this.getRouteParams(map));
-    }
+    this.routeChangeSub$ = this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd),
+        startWith(null),
+        map(() => this.route.firstChild),
+        switchMap(child => child ? child.paramMap : EMPTY)
+      )
+      .subscribe(params => this.getRouteParams(params));
   }
 
   ngOnDestroy() {
     this.routeChangeSub$.unsubscribe();
   }
 
-  getRouteParams(map: ParamMap): number {
-    const characterId = map.get('id');
+  getRouteParams(params: ParamMap): number {
+    const characterId = params.get('id');
     let id: number = null;
     if (characterId) {
       this.character$ = this.store.pipe(
         select(selectCharacterById, { id: characterId })
       );
       id = parseInt(characterId, 10);
+    } else {
+      this.character$ = null;
     }
     return id;
   }
